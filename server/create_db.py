@@ -13,6 +13,8 @@ def init_db():
     print("1. Создаю таблицы...")
     Base.metadata.create_all(bind=engine)
     with engine.begin() as db:
+        for index in models.serving_indexes:
+            index.create(db, checkfirst=True)
         db.execute(text("ALTER TABLE links ADD COLUMN IF NOT EXISTS price_status VARCHAR(32)"))
     print("   Таблицы успешно созданы!")
 

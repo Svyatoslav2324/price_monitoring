@@ -1,4 +1,4 @@
-from sqlalchemy import UniqueConstraint, Column, Integer, String, Numeric, ForeignKey, DateTime, BigInteger, Boolean, Table
+from sqlalchemy import Index, UniqueConstraint, Column, Integer, String, Numeric, ForeignKey, DateTime, BigInteger, Boolean, Table
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from .database import Base
@@ -138,3 +138,11 @@ class FolderItem(Base):
     owner_id = Column(Integer, ForeignKey("clients.id", ondelete="CASCADE"), primary_key=True)
     link_id = Column(BigInteger, ForeignKey("links.id", ondelete="CASCADE"), primary_key=True)
     folder_id = Column(Integer, ForeignKey("folders.id", ondelete="CASCADE"), nullable=False)
+
+# Access paths for history pages, personal libraries and scheduling.
+serving_indexes = (
+    Index("ix_history_link_date", PriceHistory.link_id, PriceHistory.date),
+    Index("ix_subscription_client", Subscription.client_id),
+    Index("ix_subscription_group", Subscription.group_id),
+    Index("ix_group_links_link", group_links.c.link_id),
+)

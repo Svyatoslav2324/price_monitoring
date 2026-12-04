@@ -7,3 +7,5 @@
 
 !install_ozon_browser.py
 **/.local/
+
+app/data/test_profile/
